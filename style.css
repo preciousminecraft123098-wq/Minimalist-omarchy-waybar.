@@ -1,0 +1,298 @@
+@import "./rose-pine.css";
+
+/* --- Global Settings --- */
+
+* {
+  font-family: 'JetBrainsMono Nerd Font';
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 0px;
+}
+
+/* --- Waybar --- */
+
+window#waybar {
+  background-color: transparent;
+  transition-property: background-color;
+  transition-duration: .5s;
+}
+
+/* --- Single Module Configs --- */
+
+#left1 {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+#left2 {
+  margin-right: 8px;
+}
+
+#left3 {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+  color: @subtle;
+  margin-right: 8px;
+}
+
+#left4 {
+}
+
+.modules-center {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+  color: @foam;
+}
+
+#right1 {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+#right2 {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+}
+
+window#waybar.empty #window {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+#waybar.empty .modules-center {
+  opacity: 0;
+}
+
+#mpris {
+  background-color: alpha(@base, 0.55);
+  border-radius: 8px;
+  border: 1px solid alpha(@text, 0.10);
+  color: @love;
+}
+
+/* --- Tooltip --- */
+
+tooltip {
+  padding: 4px;
+  background-color: alpha(@base, 0.92);
+  border: 1px solid alpha(@text, 0.15);
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: 1;
+}
+
+tooltip label {
+  color: @subtle;
+  font-weight: normal;
+}
+
+/* --- Workspaces --- */
+
+#workspaces {
+  background-color: alpha(@base, 0.0);
+  border-radius: 8px;
+  border: 0px solid alpha(@text, 0.10);
+}
+
+#workspaces button label {
+  font-size: 16.5px;
+}
+
+#workspaces button {
+  padding: 1px;
+  border-radius: 2px;
+  background-color: transparent;
+  color: #8fd98f;
+  opacity: 0.80;
+  margin-right: 6px;
+  margin-left: 4px;
+}
+
+#workspaces button.active {
+  color: #8fd98f;
+  opacity: 1;
+   text-shadow: 0 0 3px rgba(143, 217, 143, 0.6);
+}
+
+#workspaces button.empty {
+  color: @gold;
+  opacity: 1;
+  transition: all 0.15s ease-in-out;
+}
+
+#workspaces button.empty.active {
+  color: #ff9e4d;
+  opacity: 1;
+}
+
+/* --- General Modules --- */
+
+#tray,
+#window,
+#mpris,
+#cpu,
+#clock,
+#battery,
+#network,
+#memory,
+#backlight,
+#bluetooth,
+#pulseaudio,
+#custom-weather,
+#custom-update,
+#idle_inhibitor,
+#custom-idle-indicator,
+#custom-notification-silencing-indicator,
+#custom-omarchy,
+#custom-screenrecording-indicator,
+#custom-updatespacman {
+  min-width: 16px;
+  margin: 1px 3px 1px 3px;
+  padding-left: 6px;
+  padding-right: 6px;
+  background-color: transparent;
+}
+
+#custom-update {
+  padding-left: 3px;
+}
+
+/* --- Module Group Colors --- */
+
+#custom-omarchy {
+  padding-right: 8px;
+  border-radius: 0;
+  color: #00ffff;
+  font-size: 16px;
+  border-right: 1px solid alpha(@text, 0.08);
+  text-shadow: 0 0 1.2px #00ffff;
+}
+
+#clock {
+  font-size: 14px;
+  border-radius: 0;
+  color: @gold;
+  text-shadow: 0 0 1.2px @gold;
+}
+
+#bluetooth {
+  font-size: 14px;
+  border-radius: 0;
+  border-right: 1px solid alpha(@text, 0.08);
+  color: #00ffff;
+}
+
+#memory {
+  border-radius: 0;
+  border-left: 1px solid alpha(@text, 0.08);
+  color: @gold;
+}
+
+#cpu {
+  color: @love;
+}
+
+#battery {
+  color: #8fd98f; 
+}
+
+#battery.warning {
+  color: #ffbf00; 
+}
+
+#battery.critical {
+  color: #ff4444; 
+}
+
+#backlight {
+  color: @foam;
+}
+
+#network {
+  font-size: 14px;
+  color: @iris;
+}
+
+#pulseaudio {
+  color: @love;
+}
+
+#idle_inhibitor {
+  margin-right: 0px;
+  margin-left: 0px;
+}
+
+#tray {
+  color: @muted;
+}
+
+#custom-voxtype {
+  min-width: 12px;
+  margin: 0 0 0 7.5px;
+}
+
+#custom-voxtype.recording {
+  color: #a55555;
+}
+
+#custom-idle-indicator,
+#custom-notification-silencing-indicator {
+  min-width: 12px;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 12px;
+  padding-bottom: 1px;
+}
+
+#custom-idle-indicator.active,
+#custom-notification-silencing-indicator.active {
+  color: #a55555;
+}
+
+/* --- Specific Module --- */
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: transparent;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+/* --- Specific animation Module --- */
+
+#custom-screenrecording-indicator {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  color: transparent;
+}
+
+#custom-screenrecording-indicator.active {
+  color: @rose;
+  animation-name: blink-recording;
+  animation-duration: 0.5s;
+}
+
+@keyframes blink-recording {
+  to {
+    color: @background;
+  }
+}
+/* --- Hover glow for system modules --- */
+
+#bluetooth:hover,
+#network:hover,
+#memory:hover,
+#cpu:hover,
+#battery:hover {
+  text-shadow: 0 0 3px currentColor;
+}
